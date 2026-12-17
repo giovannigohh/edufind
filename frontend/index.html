@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduFind - Platform pencarian, rekomendasi, dan perbandingan sekolah asli di Kota Medan, Sumatera Utara untuk jenjang SD, SMP, dan SMA.">
+  <title>EduFind — Temukan Sekolah Terbaik di Kota Medan</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Menghubungkan CSS utama -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= A. NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <!-- Logo EduFind -->
+      <a href="#home" class="brand-logo" aria-label="EduFind Beranda">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6.5C4 5.4 4.9 4.5 6 4.5H10.5C11.33 4.5 12 5.17 12 6V18.5C12 17.67 11.33 17 10.5 17H6C4.9 17 4 16.1 4 15V6.5Z" fill="#FFFFFF" fill-opacity="0.95"/>
+            <path d="M20 6.5C20 5.4 19.1 4.5 18 4.5H13.5C12.67 4.5 12 5.17 12 6V18.5C12 17.67 12.67 17 13.5 17H18C19.1 17 20 16.1 20 15V6.5Z" fill="#DCEBFB"/>
+            <circle cx="17.5" cy="6.5" r="3" fill="#B5ACFA"/>
+          </svg>
+        </span>
+        <span class="logo-text">Edu<span>Find</span></span>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#cari-sekolah" class="nav-link">Cari Sekolah</a>
+        <a href="#rekomendasi" class="nav-link">Rekomendasi</a>
+        <a href="#bandingkan" class="nav-link">
+          Bandingkan
+          <span class="nav-badge" id="navCompareCount">0</span>
+        </a>
+        <a href="#favorit" class="nav-link">
+          Favorit
+          <span class="nav-badge nav-badge-lavender" id="navFavoriteCount">0</span>
+        </a>
+        <a href="#tentang-kami" class="nav-link">About Us</a>
+        <a href="#cari-sekolah" class="btn btn-primary btn-sm nav-cta-mobile">Mulai Mencari</a>
+      </nav>
+
+      <!-- Tombol CTA Desktop & Tombol Hamburger Mobile -->
+      <div class="nav-actions">
+        <a href="#cari-sekolah" class="btn btn-primary btn-sm nav-cta-desktop">Mulai Mencari</a>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= B. HERO SECTION ================= -->
+    <section class="hero-section" id="home">
+      <!-- Elemen dekoratif halus bertema pendidikan -->
+      <div class="hero-decor decor-book" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 19.5v-14Z"/>
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 1 22 19.5v-14Z"/>
+        </svg>
+      </div>
+      <div class="hero-decor decor-cap" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M22 10L12 5 2 10l10 5 10-5Z"/>
+          <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+        </svg>
+      </div>
+      <div class="hero-decor decor-spark" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Kolom Kiri: Teks, Search Bar, dan Shortcut Jenjang -->
+        <div class="hero-content fade-in-load">
+          <div class="hero-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Direktori Sekolah Kota Medan, Sumatera Utara
+          </div>
+
+          <h1 class="hero-title">
+            Temukan Sekolah yang Tepat untuk <span>Masa Depanmu.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Setiap anak memiliki potensi yang berbeda. Temukan sekolah yang sesuai dengan kebutuhan, minat, dan impian masa depan.
+          </p>
+
+          <!-- Search Bar di Hero -->
+          <form class="hero-search-form" id="heroSearchForm" role="search">
+            <div class="hero-search-input-wrap">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input
+                type="text"
+                id="heroSearchInput"
+                class="hero-search-input"
+                placeholder="Cari nama sekolah di Medan (mis. SMAN 1, Sutomo, Al-Azhar...)"
+                aria-label="Cari nama sekolah di Kota Medan"
+              >
+            </div>
+            <button type="submit" class="btn btn-primary hero-search-btn">Cari Sekolah</button>
+          </form>
+
+          <!-- Shortcut Kategori SD, SMP, SMA -->
+          <div class="hero-shortcuts">
+            <span class="shortcut-label">Pilih cepat jenjang:</span>
+            <div class="shortcut-buttons">
+              <button type="button" class="shortcut-chip" data-level="SD">SD</button>
+              <button type="button" class="shortcut-chip" data-level="SMP">SMP</button>
+              <button type="button" class="shortcut-chip" data-level="SMA">SMA</button>
+              <a href="#rekomendasi" class="shortcut-chip shortcut-chip-accent">Coba Rekomendasi &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Ringkasan Statistik Ringkas -->
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong id="heroTotalSchools">22</strong>
+              <span>Sekolah di Medan</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong id="heroTotalDistricts">10</strong>
+              <span>Kecamatan Tercakup</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Data Terverifikasi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Foto Ilustrasi Pendidikan Modern -->
+        <div class="hero-visual fade-in-load">
+          <div class="hero-illustration-card">
+            <img
+              id="heroImage"
+              src="images/hero-classroom.jpg"
+              alt="Ilustrasi guru dan siswa belajar aktif di dalam ruang kelas"
+              class="hero-image"
+              loading="eager"
+            >
+            <span class="hero-photo-caption">Foto Ilustrasi Pendidikan</span>
+
+            <!-- Kartu melayang informasi terverifikasi -->
+            <div class="floating-badge floating-badge-top">
+              <span class="floating-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Referensi Resmi</strong>
+                <small>Kemendikdasmen &amp; Situs Sekolah</small>
+              </div>
+            </div>
+
+            <div class="floating-badge floating-badge-bottom">
+              <span class="floating-icon floating-icon-lavender" aria-hidden="true">★</span>
+              <div>
+                <strong>Bandingkan 3 Sekolah</strong>
+                <small>Kurikulum, akreditasi &amp; fasilitas</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= C. SCHOOL CATEGORY ================= -->
+    <section class="section category-section" id="kategori">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Jenjang Pendidikan</span>
+          <h2 class="section-title">Mulai Berdasarkan Jenjang Sekolah</h2>
+          <p class="section-desc">Pilih jenjang pendidikan untuk langsung menelusuri daftar sekolah yang tersedia di Kota Medan.</p>
+        </div>
+
+        <div class="category-grid">
+          <!-- Card SD -->
+          <button type="button" class="category-card reveal" data-category-level="SD">
+            <div class="category-icon icon-sd" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+              </svg>
+            </div>
+            <div class="category-body">
+              <span class="category-tag">Usia 6–12 Tahun</span>
+              <h3>Sekolah Dasar (SD)</h3>
+              <p>Fondasi literasi, numerasi, dan pembentukan karakter anak melalui sekolah negeri, swasta, hingga internasional.</p>
+            </div>
+            <div class="category-footer">
+              <span class="category-count" id="countSD">0 Sekolah</span>
+              <span class="category-arrow">Lihat Daftar &rarr;</span>
+            </div>
+          </button>
+
+          <!-- Card SMP -->
+          <button type="button" class="category-card reveal" data-category-level="SMP">
+            <div class="category-icon icon-smp" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3a14 14 0 0 1 0 18"/>
+                <path d="M12 3a14 14 0 0 0 0 18"/>
+                <path d="M3 12h18"/>
+              </svg>
+            </div>
+            <div class="category-body">
+              <span class="category-tag">Usia 12–15 Tahun</span>
+              <h3>Sekolah Menengah Pertama (SMP)</h3>
+              <p>Pengembangan minat akademik, keterampilan sosial, serta eksplorasi bakat menuju jenjang menengah atas.</p>
+            </div>
+            <div class="category-footer">
+              <span class="category-count" id="countSMP">0 Sekolah</span>
+              <span class="category-arrow">Lihat Daftar &rarr;</span>
+            </div>
+          </button>
+
+          <!-- Card SMA -->
+          <button type="button" class="category-card reveal" data-category-level="SMA">
+            <div class="category-icon icon-sma" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M22 10L12 5 2 10l10 5 10-5Z"/>
+                <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+              </svg>
+            </div>
+            <div class="category-body">
+              <span class="category-tag">Usia 15–18 Tahun</span>
+              <h3>Sekolah Menengah Atas (SMA)</h3>
+              <p>Persiapan perguruan tinggi, pembinaan olimpiade, riset, serta jalur nasional, nasional plus, dan internasional.</p>
+            </div>
+            <div class="category-footer">
+              <span class="category-count" id="countSMA">0 Sekolah</span>
+              <span class="category-arrow">Lihat Daftar &rarr;</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= D & E. SCHOOL SEARCH, FILTER & LIST ================= -->
+    <section class="section directory-section" id="cari-sekolah">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Direktori Sekolah Kota Medan</span>
+          <h2 class="section-title">Cari &amp; Filter Sekolah</h2>
+          <p class="section-desc">Kombinasikan filter jenjang, status negeri/swasta, kurikulum, akreditasi, kecamatan, dan biaya untuk menemukan sekolah terbaik.</p>
+        </div>
+
+        <!-- Panel Pencarian & Filter -->
+        <div class="filter-panel reveal">
+          <!-- Baris Pencarian Nama & Sorting -->
+          <div class="filter-top-row">
+            <div class="search-field">
+              <label for="searchInput" class="sr-only">Cari nama sekolah</label>
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Ketik nama sekolah, alamat, atau kecamatan di Kota Medan..."
+              >
+            </div>
+
+            <div class="sort-field">
+              <label for="sortSelect">Urutkan:</label>
+              <select id="sortSelect">
+                <option value="default">Default</option>
+                <option value="name-asc">Nama (A - Z)</option>
+                <option value="name-desc">Nama (Z - A)</option>
+                <option value="accreditation">Akreditasi Tertinggi</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grid 6 Filter (Status dan Kurikulum Dipisah dengan Jelas) -->
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label for="filterLevel">Jenjang Pendidikan</label>
+              <select id="filterLevel">
+                <option value="">Semua Jenjang</option>
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA">SMA</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterStatus">Status Sekolah</label>
+              <select id="filterStatus">
+                <option value="">Semua Status</option>
+                <option value="Negeri">Negeri</option>
+                <option value="Swasta">Swasta</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterCurriculum">Jenis Sekolah / Kurikulum</label>
+              <select id="filterCurriculum">
+                <option value="">Semua Kurikulum</option>
+                <option value="Nasional">Nasional</option>
+                <option value="Nasional Plus">Nasional Plus</option>
+                <option value="Internasional">Internasional</option>
+                <option value="Homeschooling">Homeschooling</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterAccreditation">Akreditasi</label>
+              <select id="filterAccreditation">
+                <option value="">Semua Akreditasi</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="Belum terakreditasi / Informasi belum tersedia">Belum terakreditasi / Informasi belum tersedia</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterDistrict">Lokasi (Kecamatan)</label>
+              <select id="filterDistrict">
+                <option value="">Semua Kecamatan</option>
+                <!-- Opsi kecamatan diisi otomatis oleh script.js -->
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterFee">Biaya Pendidikan</label>
+              <select id="filterFee">
+                <option value="">Semua Biaya</option>
+                <option value="Gratis">Gratis</option>
+                <option value="Rendah">Rendah</option>
+                <option value="Menengah">Menengah</option>
+                <option value="Tinggi">Tinggi</option>
+                <option value="Informasi belum tersedia">Informasi belum tersedia</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Baris Info Hasil & Reset Filter -->
+          <div class="filter-bottom-row">
+            <p class="result-summary" id="resultSummary">Menampilkan 0 sekolah di Kota Medan</p>
+            <button type="button" class="btn btn-outline btn-sm" id="resetFilterBtn">Reset Filter</button>
+          </div>
+        </div>
+
+        <!-- Daftar Kartu Sekolah -->
+        <div class="school-grid" id="schoolGrid" aria-live="polite">
+          <!-- Kartu sekolah di-render dinamis oleh script.js -->
+        </div>
+
+        <!-- Pesan Kosong jika tidak ada sekolah yang cocok -->
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">🔍</div>
+          <h3>Belum ada sekolah yang cocok</h3>
+          <p>Coba ubah kata kunci pencarian atau kurangi beberapa pilihan filter agar lebih banyak sekolah di Kota Medan tampil.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Tampilkan Semua Sekolah</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= G. SCHOOL RECOMMENDATION ================= -->
+    <section class="section recommendation-section" id="rekomendasi">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Fitur Rekomendasi</span>
+          <h2 class="section-title">Temukan Sekolah yang Cocok Untukmu</h2>
+          <p class="section-desc">Masih bingung memilih sekolah di Medan? Pilih preferensi pendidikanmu di bawah ini dan kami akan mencocokkannya dengan data sekolah yang tersedia.</p>
+        </div>
+
+        <div class="recommendation-layout reveal">
+          <!-- Formulir Preferensi -->
+          <form class="rec-form-card" id="recommendationForm">
+            <div class="rec-form-grid">
+              <div class="filter-group">
+                <label for="recLevel">1. Jenjang Pendidikan</label>
+                <select id="recLevel">
+                  <option value="">Semua Jenjang</option>
+                  <option value="SD">SD (Sekolah Dasar)</option>
+                  <option value="SMP">SMP (Sekolah Menengah Pertama)</option>
+                  <option value="SMA">SMA (Sekolah Menengah Atas)</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="recStatus">2. Status Sekolah</label>
+                <select id="recStatus">
+                  <option value="">Negeri atau Swasta</option>
+                  <option value="Negeri">Negeri</option>
+                  <option value="Swasta">Swasta</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="recCurriculum">3. Jenis Sekolah / Kurikulum</label>
+                <select id="recCurriculum">
+                  <option value="">Semua Kurikulum</option>
+                  <option value="Nasional">Nasional</option>
+                  <option value="Nasional Plus">Nasional Plus</option>
+                  <option value="Internasional">Internasional</option>
+                  <option value="Homeschooling">Homeschooling</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="recDistrict">4. Lokasi / Kecamatan</label>
+                <select id="recDistrict">
+                  <option value="">Semua Kecamatan di Kota Medan</option>
+                  <!-- Diisi otomatis oleh script.js -->
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="recFee">5. Kisaran Biaya Pendidikan</label>
+                <select id="recFee">
+                  <option value="">Semua Kisaran Biaya</option>
+                  <option value="Gratis">Gratis (Sekolah Negeri)</option>
+                  <option value="Rendah">Rendah</option>
+                  <option value="Menengah">Menengah</option>
+                  <option value="Tinggi">Tinggi</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="recFacility">6. Fasilitas yang Diutamakan</label>
+                <select id="recFacility">
+                  <option value="">Tidak ada preferensi khusus</option>
+                  <option value="Laboratorium">Laboratorium Sains / IPA</option>
+                  <option value="Komputer">Laboratorium Komputer</option>
+                  <option value="Perpustakaan">Perpustakaan</option>
+                  <option value="Olahraga">Lapangan / Fasilitas Olahraga</option>
+                  <option value="Ibadah">Sarana Ibadah (Masjid / Mushalla / Chapel)</option>
+                  <option value="Kolam Renang">Kolam Renang</option>
+                  <option value="Seni">Ruang Seni &amp; Musik</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rec-form-actions">
+              <button type="submit" class="btn btn-primary">Cari Rekomendasi Sekolah</button>
+              <button type="button" class="btn btn-outline" id="resetRecBtn">Atur Ulang Pilihan</button>
+            </div>
+          </form>
+
+          <!-- Area Hasil Rekomendasi -->
+          <div class="rec-results-wrap" id="recommendationResults" aria-live="polite">
+            <div class="rec-placeholder">
+              <span class="rec-placeholder-icon" aria-hidden="true">✨</span>
+              <h3>Siap Mencari Sekolah Idealmu?</h3>
+              <p>Pilih beberapa kriteria pada formulir di atas lalu tekan <strong>Cari Rekomendasi Sekolah</strong> untuk melihat daftar sekolah Kota Medan yang paling sesuai.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= H. SCHOOL COMPARISON ================= -->
+    <section class="section comparison-section" id="bandingkan">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">Perbandingan Objektif</span>
+            <h2 class="section-title">Bandingkan Sekolah Pilihan</h2>
+            <p class="section-desc">Pilih hingga 3 sekolah dari daftar menggunakan tombol <strong>Bandingkan</strong> untuk melihat perbedaannya secara berdampingan.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="clearCompareBtn">Hapus Semua Perbandingan</button>
+        </div>
+
+        <div class="compare-container reveal" id="compareContainer">
+          <!-- Tabel perbandingan atau pesan kosong diisi oleh script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= I. FAVORITE SCHOOL ================= -->
+    <section class="section favorite-section" id="favorit">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-eyebrow">Disimpan di Browser</span>
+            <h2 class="section-title">Sekolah Favorit Saya</h2>
+            <p class="section-desc">Daftar sekolah yang kamu tandai tersimpan otomatis di browser (localStorage), sehingga tidak hilang saat halaman di-refresh.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="clearFavoriteBtn">Hapus Semua Favorit</button>
+        </div>
+
+        <div id="favoriteContainer" class="reveal">
+          <!-- Kartu sekolah favorit diisi oleh script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= J. ABOUT US ================= -->
+    <section class="section about-section" id="tentang-kami">
+      <div class="container">
+        <div class="about-card reveal">
+          <div class="about-text">
+            <span class="section-eyebrow">About Us</span>
+            <h2 class="section-title">Membantu Orang Tua &amp; Siswa Memilih Pendidikan dengan Lebih Tenang</h2>
+            <p>
+              <strong>EduFind</strong> hadir untuk memudahkan orang tua dan calon siswa di <strong>Kota Medan, Sumatera Utara</strong> dalam mencari, membandingkan, dan mempertimbangkan pilihan sekolah SD, SMP, hingga SMA secara terstruktur.
+            </p>
+            <p>
+              Kami berkomitmen menampilkan informasi sekolah asli berdasarkan referensi resmi seperti Data Referensi Kemendikdasmen, BAN-PDM, dan situs resmi sekolah. Jika suatu informasi belum dapat diverifikasi, EduFind menampilkannya secara jujur sebagai <em>"Informasi belum tersedia"</em>.
+            </p>
+          </div>
+
+          <div class="about-pillars">
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">01</div>
+              <div>
+                <h3>Fokus Kota Medan</h3>
+                <p>Mencakup sekolah negeri, swasta, nasional plus, internasional, dan homeschooling di berbagai kecamatan Kota Medan.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">02</div>
+              <div>
+                <h3>Filter &amp; Rekomendasi Jelas</h3>
+                <p>Memisahkan status sekolah dan jenis kurikulum agar orang tua mudah menyaring sekolah sesuai kebutuhan anak.</p>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">03</div>
+              <div>
+                <h3>Transparan &amp; Terverifikasi</h3>
+                <p>Setiap profil dilengkapi tautan sumber resmi agar pengguna dapat memeriksa informasi pendaftaran terbaru secara langsung.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= K. FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo footer-logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 6.5C4 5.4 4.9 4.5 6 4.5H10.5C11.33 4.5 12 5.17 12 6V18.5C12 17.67 11.33 17 10.5 17H6C4.9 17 4 16.1 4 15V6.5Z" fill="#FFFFFF"/>
+              <path d="M20 6.5C20 5.4 19.1 4.5 18 4.5H13.5C12.67 4.5 12 5.17 12 6V18.5C12 17.67 12.67 17 13.5 17H18C19.1 17 20 16.1 20 15V6.5Z" fill="#DCEBFB"/>
+              <circle cx="17.5" cy="6.5" r="3" fill="#B5ACFA"/>
+            </svg>
+          </span>
+          <span class="logo-text">Edu<span>Find</span></span>
+        </a>
+        <p class="footer-desc">
+          Platform pencarian, rekomendasi, dan perbandingan sekolah di Kota Medan untuk membantu orang tua dan siswa menemukan lingkungan belajar terbaik.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#cari-sekolah">Cari Sekolah</a></li>
+          <li><a href="#rekomendasi">Rekomendasi</a></li>
+          <li><a href="#bandingkan">Bandingkan</a></li>
+          <li><a href="#favorit">Sekolah Favorit</a></li>
+          <li><a href="#tentang-kami">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Jenjang Pendidikan</h4>
+        <ul>
+          <li><a href="#cari-sekolah" class="footer-level-link" data-level="SD">Sekolah Dasar (SD)</a></li>
+          <li><a href="#cari-sekolah" class="footer-level-link" data-level="SMP">Sekolah Menengah Pertama (SMP)</a></li>
+          <li><a href="#cari-sekolah" class="footer-level-link" data-level="SMA">Sekolah Menengah Atas (SMA)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul class="footer-contact-list">
+          <li>Kota Medan, Sumatera Utara, Indonesia</li>
+          <li>Email: halo@edufind-medan.id (Demo Proyek)</li>
+          <li>Sumber Data: Kemendikdasmen &amp; Website Resmi Sekolah</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 EduFind Kota Medan. Dibuat untuk membantu keputusan pendidikan yang lebih baik.</p>
+        <p class="footer-note">Frontend Vanilla HTML, CSS &amp; JS — Siap Integrasi Backend</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= F. SCHOOL DETAIL MODAL ================= -->
+  <div class="modal-overlay hidden" id="schoolModal" role="dialog" aria-modal="true" aria-labelledby="modalSchoolName">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Tutup detail sekolah">&times;</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Konten detail sekolah diisi oleh script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Bilah Melayang Perbandingan Sekolah (muncul saat ada sekolah dipilih) -->
+  <div class="compare-dock hidden" id="compareDock" aria-live="polite">
+    <div class="compare-dock-info">
+      <span class="dock-dot" aria-hidden="true"></span>
+      <span id="compareDockText">0/3 sekolah dipilih untuk dibandingkan</span>
+    </div>
+    <div class="compare-dock-actions">
+      <a href="#bandingkan" class="btn btn-primary btn-sm">Lihat Perbandingan</a>
+      <button type="button" class="btn btn-outline btn-sm" id="dockClearBtn">Bersihkan</button>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast Sederhana -->
+  <div class="toast hidden" id="toastMessage" role="status" aria-live="polite"></div>
+
+  <!-- Menghubungkan JavaScript utama -->
+  <script src="script.js"></script>
+</body>
+</html>

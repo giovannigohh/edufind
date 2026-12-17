@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduFind Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main id="login-view" class="card login" hidden>
+    <h1>EduFind Admin</h1>
+    <form id="login-form">
+      <label>Username <input name="username" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="btn primary" type="submit">Masuk</button>
+    </form>
+  </main>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <strong>EduFind Admin</strong>
+      <span>
+        <button class="btn" id="btn-new" type="button">+ Tambah Sekolah</button>
+        <button class="btn" id="btn-logout" type="button">Keluar</button>
+      </span>
+    </header>
+
+    <main class="wrap">
+      <p id="status" class="status" role="status"></p>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Nama Sekolah</th><th>Jenjang</th><th>Status</th><th>Akreditasi</th><th>Kecamatan</th><th></th></tr>
+          </thead>
+          <tbody id="school-rows"></tbody>
+        </table>
+      </div>
+
+      <section id="form-card" class="card" hidden>
+        <h2 id="form-title">Tambah Sekolah</h2>
+        <form id="school-form">
+          <div class="grid">
+            <label>ID Sekolah <input name="school_id" required maxlength="20" placeholder="MDN-SD-008"></label>
+            <label>NPSN <input name="npsn" maxlength="20"></label>
+            <label class="span2">Nama Sekolah <input name="school_name" required maxlength="200"></label>
+            <label>Jenjang
+              <select name="education_level"><option>SD</option><option>SMP</option><option>SMA</option></select>
+            </label>
+            <label>Status
+              <select name="school_status"><option>Negeri</option><option>Swasta</option></select>
+            </label>
+            <label>Kurikulum <input name="curriculum" required maxlength="50" value="Nasional"></label>
+            <label>Akreditasi <input name="accreditation" required maxlength="40" value="A"></label>
+            <label class="span2">Alamat <input name="address" required maxlength="400"></label>
+            <label>Kecamatan <input name="district" required maxlength="100"></label>
+            <label>Kategori Biaya <input name="fee_category" maxlength="60" placeholder="Gratis / Tinggi"></label>
+            <label class="span2">Biaya Pendidikan <input name="tuition_fee" maxlength="255"></label>
+            <label class="span2">Deskripsi <textarea name="description" required rows="3"></textarea></label>
+            <label>Fasilitas (satu per baris) <textarea name="facilities" rows="4"></textarea></label>
+            <label>Program Unggulan (satu per baris) <textarea name="featured_programs" rows="4"></textarea></label>
+            <label>Prestasi (satu per baris) <textarea name="achievements" rows="4"></textarea></label>
+            <label class="span2">Info Pendaftaran <textarea name="registration_info" rows="2"></textarea></label>
+            <label>Website <input name="website" maxlength="255"></label>
+            <label>Sumber Data (URL) <input name="source_url" maxlength="255"></label>
+            <label class="span2">Gambar (path relatif frontend atau URL) <input name="image" maxlength="500" placeholder="images/sd-8-contoh.jpg"></label>
+            <label class="check"><input name="is_illustration" type="checkbox"> Gambar hanya ilustrasi</label>
+          </div>
+          <p id="form-error" class="error" role="alert"></p>
+          <button class="btn primary" type="submit">Simpan</button>
+          <button class="btn" type="button" id="btn-cancel">Batal</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
